@@ -135,15 +135,31 @@ local function str_pascalToSnake(str)
 	return result:lower()
 end
 
-M.pascalToSname = function()
+local function snakeToPascal(str)
+	local result = str:gsub("_([a-z])", function(c)
+		return c:upper()
+	end)
+	-- return result:sub(1, 1):upper() .. result:sub(2)
+	return result
+end
+
+local function update_lsp_symbol(update_fn)
 	local word = vim.fn.expand("<cword>")
 	if word == "" then
 		return
 	end
-	local new = str_pascalToSnake(word)
+	local new = update_fn(word)
 	if new ~= "" and new ~= word then
 		vim.lsp.buf.rename(new)
 	end
+end
+
+M.pascalToSnake = function()
+	update_lsp_symbol(str_pascalToSnake)
+end
+
+M.snakeToCamel = function()
+	update_lsp_symbol(snakeToPascal)
 end
 
 local function make_md_table_row(line, separator)
