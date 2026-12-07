@@ -7,7 +7,8 @@ Neovim plugin for tasklist documents
 - **Titles & Subtitles**: Easily create centered titles and subtitles with decorative borders.
 - **Task Management**: Quickly create task items with checkboxes `- [ ]`.
 - **Progress Tracking**: Mark tasks as done `- [X]` or unmark them.
-- **Visual Mode**: Apply changes to multiple lines at once in visual mode.
+- **Visual Mode**: Apply task changes to multiple lines at once in visual mode.
+- **Markdown Tables**: Convert visually selected comma-separated (CSV) lines into a Markdown table.
 - **Floating Terminal**: Persistent floating terminal for quick task execution.
 
 ## Configuration
@@ -28,8 +29,9 @@ The plugin exposes the following functions which can be mapped to keys:
 - `makeTitle`: Converts the current line into a centered title.
 - `makeSubTitle`: Converts the current line into a centered subtitle.
 - `makeItem`: Converts line(s) into task items. Works in both normal and visual mode.
-- `markItem`: Marks task item(s) as done `- [X]`.
-- `unmarkItem`: Unmarks task item(s) `- [ ]`.
+- `markItem`: Marks task item(s) as done `- [X]`. Works in both normal and visual mode.
+- `unmarkItem`: Unmarks task item(s) `- [ ]`. Works in both normal and visual mode.
+- `CreateMarkdownTable`: Converts visually selected comma-separated (CSV) lines into a Markdown table.
 
 ### Commands
 
