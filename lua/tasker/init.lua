@@ -127,6 +127,25 @@ M.unmarkItem = function()
 	end
 end
 
+local function str_pascalToSnake(str)
+	-- Insert underscore before uppercase letters that follow lowercase letters or digits
+	-- Handle consecutive uppercase letters (acronyms) by splitting before the last one
+	local result = str:gsub("([a-z0-9])([A-Z])", "%1_%2")
+	result = result:gsub("([A-Z]+)([A-Z][a-z])", "%1_%2")
+	return result:lower()
+end
+
+M.pascalToSname = function()
+	local word = vim.fn.expand("<cword>")
+	if word == "" then
+		return
+	end
+	local new = str_pascalToSnake(word)
+	if new ~= "" and new ~= word then
+		vim.lsp.buf.rename(new)
+	end
+end
+
 local function make_md_table_row(line, separator)
 	local newline, count = string.gsub(line, separator, " | ")
 	newline = "| " .. newline .. " |"
