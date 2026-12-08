@@ -135,12 +135,18 @@ local function str_pascalToSnake(str)
 	return result:lower()
 end
 
+local function snakeToCamel(str)
+	local result = str:gsub("_([a-z])", function(c)
+		return c:upper()
+	end)
+	return result
+end
+
 local function snakeToPascal(str)
 	local result = str:gsub("_([a-z])", function(c)
 		return c:upper()
 	end)
-	-- return result:sub(1, 1):upper() .. result:sub(2)
-	return result
+	return result:sub(1, 1):upper() .. result:sub(2)
 end
 
 local function update_lsp_symbol(update_fn)
@@ -158,8 +164,12 @@ M.pascalToSnake = function()
 	update_lsp_symbol(str_pascalToSnake)
 end
 
-M.snakeToCamel = function()
+M.snakeToPascal = function()
 	update_lsp_symbol(snakeToPascal)
+end
+
+M.snakeToCamel = function()
+	update_lsp_symbol(snakeToCamel)
 end
 
 local function make_md_table_row(line, separator)
