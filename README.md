@@ -10,6 +10,7 @@ Neovim plugin for tasklist documents
 - **Visual Mode**: Apply task changes to multiple lines at once in visual mode.
 - **Markdown Tables**: Convert visually selected comma-separated (CSV) lines into a Markdown table.
 - **Floating Terminal**: Persistent floating terminal for quick task execution.
+- **Case Conversion**: Rename LSP symbols under the cursor between PascalCase, camelCase, and snake_case.
 
 ## Configuration
 
@@ -32,6 +33,9 @@ The plugin exposes the following functions which can be mapped to keys:
 - `markItem`: Marks task item(s) as done `- [X]`. Works in both normal and visual mode.
 - `unmarkItem`: Unmarks task item(s) `- [ ]`. Works in both normal and visual mode.
 - `CreateMarkdownTable`: Converts visually selected comma-separated (CSV) lines into a Markdown table.
+- `pascalToSnake`: Converts the symbol under the cursor from PascalCase/camelCase to snake_case using LSP rename.
+- `snakeToPascal`: Converts the symbol under the cursor from snake_case to PascalCase using LSP rename.
+- `snakeToCamel`: Converts the symbol under the cursor from snake_case to camelCase using LSP rename.
 
 ### Commands
 
@@ -61,6 +65,12 @@ vim.keymap.set('n', '<leader>cs', tasker.makeSubTitle, { desc = 'Make Subtitle' 
 vim.keymap.set({ 'n', 'v' }, '<leader>cc', tasker.makeItem, { desc = 'Make item' })
 vim.keymap.set({ 'n', 'v' }, '<leader>cm', tasker.markItem, { desc = 'Mark item' })
 vim.keymap.set({ 'n', 'v' }, '<leader>cu', tasker.unmarkItem, { desc = 'Unmark item' })
+
+-- Keymaps for changing case for lsp symbols
+vim.keymap.set('n', '<leader>cps', tasker.pascalToSnake, { desc = '[C]hange [P]ascal/camel case to [S]nake case' })
+vim.keymap.set('n', '<leader>csp', tasker.snakeToPascal, { desc = '[C]hange [S]nake to [P]ascal case' })
+vim.keymap.set('n', '<leader>csc', tasker.snakeToCamel, { desc = '[C]hange [S]nake to [C]amel case' })
+
 -- Keymaps for markdown table
 vim.keymap.set('v', '<leader>mt', tasker.CreateMarkdownTable, { desc = 'Convert to markdown' })
 ```
@@ -76,6 +86,10 @@ vim.keymap.set('v', '<leader>mt', tasker.CreateMarkdownTable, { desc = 'Convert 
     -- Optional: Configure width
     tasker.setup { width = 60, target_file = '~/projects/tasker/todo.md' }
 
+    -- keymaps for floating windows
+    vim.keymap.set('n', '<leader>td', '<cmd>Td<cr>', { desc = 'Open Todo' })
+    vim.keymap.set({ 'n', 't' }, '<leader>tt', '<cmd>Tt<cr>', { desc = 'toggle terminal' })
+
     -- Keymaps for tasker
     vim.keymap.set('n', '<leader>ct', tasker.makeTitle, { desc = 'Make Title' })
     vim.keymap.set('n', '<leader>cs', tasker.makeSubTitle, { desc = 'Make Subtitle' })
@@ -83,12 +97,14 @@ vim.keymap.set('v', '<leader>mt', tasker.CreateMarkdownTable, { desc = 'Convert 
     vim.keymap.set({ 'n', 'v' }, '<leader>cc', tasker.makeItem, { desc = 'Make item' })
     vim.keymap.set({ 'n', 'v' }, '<leader>cm', tasker.markItem, { desc = 'Mark item' })
     vim.keymap.set({ 'n', 'v' }, '<leader>cu', tasker.unmarkItem, { desc = 'Unmark item' })
+
+    -- Keymaps for changing case for lsp symbols
+    vim.keymap.set('n', '<leader>cps', tasker.pascalToSnake, { desc = '[C]hange [P]ascal/camel case to [S]nake case' })
+    vim.keymap.set('n', '<leader>csp', tasker.snakeToPascal, { desc = '[C]hange [S]nake to [P]ascal case' })
+    vim.keymap.set('n', '<leader>csc', tasker.snakeToCamel, { desc = '[C]hange [S]nake to [C]amel case' })
+
     -- Keymaps for markdown table
     vim.keymap.set('v', '<leader>mt', tasker.CreateMarkdownTable, { desc = 'Convert to markdown' })
-
-    -- keymaps for floating windows
-    vim.keymap.set('n', '<leader>td', '<cmd>Td<cr>', { desc = 'Open Todo' })
-    vim.keymap.set({ 'n', 't' }, '<leader>tt', '<cmd>Tt<cr>', { desc = 'toggle terminal' })
   end,
 }
 ```
